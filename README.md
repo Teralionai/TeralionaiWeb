@@ -60,6 +60,8 @@ python3 -m http.server 8080
 
 推送到 `main` 分支後，GitHub Pages 會以倉庫根目錄自動部署。自訂網域由 `CNAME` 檔案決定。
 
+目前主網域是 **ai-genvalue.com**（DNS 在 Cloudflare）。舊網域 teralion.ai 由 Cloudflare 轉址規則 301 導到 ai-genvalue.com 並保留路徑；teralion.ai 的郵件（MX）不受影響，聯絡信箱仍是 teralion.ai。
+
 更換網域時需一併更新：
 
 - `favicon.ico`、`favicon-48.png`、`icon-192.png`、`icon-512.png`、`apple-touch-icon.png`、`site.webmanifest`：網站圖示
