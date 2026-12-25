@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        /* Language auto-redirect: Taiwan visitors default to Chinese, everyone else to English; a manual choice wins (keep in sync with /index.html) */
+        (function () {
+            var PAGE = 'en', OTHER = '/', html = document.documentElement;
+            if (/bot|crawl|spider|slurp|facebookexternalhit|embedly|lighthouse|inspectiontool|headless/i.test(navigator.userAgent)) return;
+            try { if (document.referrer && new URL(document.referrer).host === location.host) return; } catch (e) {}
+            function read(store, key) { try { return window[store].getItem(key); } catch (e) { return null; } }
+            function apply(lang) {
+                if (lang !== PAGE) { location.replace(OTHER + location.search + location.hash); return; }
+                html.classList.remove('lang-pending');
+            }
+            function guess() {
+                var tz = '';
+                try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+                var langs = navigator.languages || [navigator.language || ''];
+                for (var i = 0; i < langs.length; i++) { if (/^zh-(tw|hant-tw)$/i.test(langs[i])) return 'zh'; }
+                return tz === 'Asia/Taipei' ? 'zh' : 'en';
+            }
+            var known = read('localStorage', 'aigv-lang') || read('sessionStorage', 'aigv-lang-auto');
+            if (known === 'zh' || known === 'en') { apply(known); return; }
+            if (!window.fetch) { apply(guess()); return; }
+            html.classList.add('lang-pending');
+            var settled = false;
+            function settle(country) {
+                if (settled) return;
+                settled = true;
+                var lang = country ? (country === 'TW' ? 'zh' : 'en') : guess();
+                if (country) { try { sessionStorage.setItem('aigv-lang-auto', lang); } catch (e) {} }
+                apply(lang);
+            }
+            setTimeout(function () { settle(null); }, 1200);
+            /* Visitor country from Cloudflare (loc=TW); falls back to time zone and browser language locally or on failure */
+            fetch('/cdn-cgi/trace', { cache: 'no-store' })
+                .then(function (r) { return r.ok ? r.text() : ''; })
+                .then(function (t) { var m = /(?:^|\n)loc=([A-Z]{2})/.exec(t); settle(m ? m[1] : null); })
+                .catch(function () { settle(null); });
+        })();
+    </script>
+    <style>html.lang-pending body { visibility: hidden; }</style>
+    <title>AiGenValue | Build Enterprise Systems and Web Services with a Single Prompt</title>
+    <meta name="description" content="AiGenValue (安根創新) is a prompt-driven AI build platform. Describe what you need in plain language to build a company website, an internal data system, or a Harness AI assistant and customer service system with front end and back office. We also offer on-premise AI recognition for credit card slips and invoices, and have delivered AI customer service for securities firms. An automated build, verify and deploy pipeline makes fast iteration real, and every system passes an OWASP-based security assessment before delivery.">
+    <meta name="keywords" content="AI build platform,prompt-driven development,website builder,internal data system,AI customer service,AI assistant,Harness,receipt recognition,invoice recognition,OCR,low-code,financial services AI,AiGenValue,安根創新">
+    <meta name="author" content="AiGenValue">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="en">
+    <link rel="canonical" href="https://teralion.ai/en/">
+    <link rel="alternate" hreflang="zh-TW" href="https://teralion.ai/">
+    <link rel="alternate" hreflang="en" href="https://teralion.ai/en/">
+    <link rel="alternate" hreflang="x-default" href="https://teralion.ai/en/">
+
+    <meta name="application-name" content="AiGenValue">
+    <meta name="apple-mobile-web-app-title" content="AiGenValue">
+    <meta name="theme-color" content="#0f5c8c">
+
+    <!-- Favicon / Icons -->
+    <link rel="icon" href="https://teralion.ai/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="48x48" href="https://teralion.ai/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="https://teralion.ai/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="https://teralion.ai/icon-512.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://teralion.ai/apple-touch-icon.png">
+    <link rel="manifest" href="../site.webmanifest">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://teralion.ai/en/">
+    <meta property="og:title" content="AiGenValue | Build Enterprise Systems and Web Services with a Single Prompt">
+    <meta property="og:description" content="Describe what you need in one sentence and AI builds your company website, internal data system, or Harness AI assistant and customer service system, front end and back office included.">
+    <meta property="og:image" content="https://teralion.ai/aigenvalue-logo.png">
+    <meta property="og:site_name" content="AiGenValue">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="zh_TW">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://teralion.ai/en/">
+    <meta property="twitter:title" content="AiGenValue | Build Enterprise Systems and Web Services with a Single Prompt">
+    <meta property="twitter:description" content="Describe what you need in one sentence and AI builds your company website, internal data system, or Harness AI assistant and customer service system, front end and back office included.">
+    <meta property="twitter:image" content="https://teralion.ai/aigenvalue-logo.png">
+
+    <!-- Structured Data (the Organization entity shares its @id with the Chinese page) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://teralion.ai/#organization",
+        "name": "AiGenValue",
+        "alternateName": ["安根創新 AiGenValue", "安根創新", "Teralionai", "兆獅智能"],
+        "url": "https://teralion.ai/en/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://teralion.ai/aigenvalue-logo.png",
+            "width": 1024,
+            "height": 559
+        },
+        "image": "https://teralion.ai/aigenvalue-logo.png",
+        "description": "AiGenValue (安根創新, formerly Teralionai) is a prompt-driven AI build platform that builds company websites, internal data systems and Harness AI assistant and customer service systems, and offers AI recognition for credit card slips and invoices. An automated build, verify and deploy pipeline lets enterprise software iterate quickly.",
+        "foundingDate": "2024",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "TW"
+        },
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "email": "kc@teralion.ai",
+            "availableLanguage": ["zh-TW", "en"]
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "AiGenValue Prompt-Driven Build Platform",
+        "applicationCategory": "BusinessApplication",
+        "url": "https://teralion.ai/en/",
+        "image": "https://teralion.ai/aigenvalue-logo.png",
+        "author": { "@id": "https://teralion.ai/#organization" },
+        "operatingSystem": "Web",
+        "inLanguage": "en",
+        "description": "Build company websites, internal data systems, and Harness AI assistant and customer service systems with front end and back office, using natural-language prompts.",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "TWD",
+            "description": "Free consultation and demo"
+        }
+    }
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6L7K183KPB"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-6L7K183KPB');
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-brand" aria-label="AiGenValue home">
+                <img src="../aigenvalue-mark.png" alt="AiGenValue" class="logo-image">
+                <span class="nav-title">
+                    <strong>AiGenValue</strong>
+                    <span lang="zh-TW">安根創新</span>
+                </span>
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-dropdown">
+                        <a href="#products" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">Products <i class="fas fa-chevron-down"></i></a>
+                        <ul class="nav-dropdown-menu">
+                            <li>
+                                <a href="#invoice">
+                                    <i class="fas fa-file-invoice"></i>
+                                    <span>Receipt &amp; Invoice Recognition<small>AI field extraction · Live demo</small></span>
+                                    <span class="live-dot"></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#product-website">
+                                    <i class="fas fa-globe"></i>
+                                    <span>Website Builder<small>Brand sites, product and campaign pages</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#product-internal">
+                                    <i class="fas fa-database"></i>
+                                    <span>AI-Powered Internal Data Systems<small>Customers, orders, inventory, reports, approvals</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#harness">
+                                    <i class="fas fa-headset"></i>
+                                    <span>Harness Assistant &amp; Customer Service<small>Chat front end with a back-office console</small></span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li><a href="#cases">Case Studies</a></li>
+                    <li><a href="#why">Why Us</a></li>
+                    <li><a href="#how">How It Works</a></li>
+                    <li><a href="#security">Security</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li class="nav-lang"><a href="/" class="lang-switch" data-lang="zh" hreflang="zh-TW" lang="zh-TW" aria-label="切換為中文"><i class="fas fa-globe"></i> 中文</a></li>
+                    <li class="nav-cta"><a href="#contact" class="btn btn-primary btn-sm">Book a Demo</a></li>
+                </ul>
+            </nav>
+            <button class="hamburger" aria-label="Open menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Announcement -->
+        <div class="announce-bar">
+            <div class="container">
+                <a href="#invoice" class="announce-link">
+                    <span class="announce-badge">NEW</span>
+                    <span>Receipt &amp; invoice AI recognition is live. Upload a slip and see the result instantly</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <section id="home" class="hero">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <span class="eyebrow"><i class="fas fa-wand-magic-sparkles"></i> Prompt-Driven AI Build Platform</span>
+                    <h1>One prompt to build<br>your enterprise systems and web services</h1>
+                    <p>No coding and no waiting on a development backlog. Tell AiGenValue what you need, from a company website and internal data systems to the front end and back office of an AI customer service desk or super assistant, and it goes live in minutes.</p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-primary">Book a Demo</a>
+                        <a href="#how" class="btn btn-secondary">See How It Works</a>
+                    </div>
+                    <ul class="hero-points">
+                        <li><i class="fas fa-check"></i> Describe it in plain language</li>
+                        <li><i class="fas fa-check"></i> Front end, back office, database and API generated</li>
+                        <li><i class="fas fa-check"></i> Verified and deployed automatically, live the same day</li>
+                        <li><i class="fas fa-check"></i> Security-tested before delivery, with a full report</li>
+                    </ul>
+                </div>
+
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="console">
+                        <div class="console-bar">
+                            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                            <span class="console-title">AiGenValue Builder</span>
+                        </div>
+                        <div class="console-body">
+                            <div class="console-prompt">
+                                <span class="prompt-mark">›</span>
+                                <span class="prompt-text" id="promptText"></span><span class="cursor"></span>
+                            </div>
+                            <ul class="console-log" id="consoleLog">
+                                <li><i class="fas fa-circle-check"></i> Requirements parsed, data model and pages planned</li>
+                                <li><i class="fas fa-circle-check"></i> Front end and back-office console generated</li>
+                                <li><i class="fas fa-circle-check"></i> Permissions, API and database set up</li>
+                                <li><i class="fas fa-circle-check"></i> Automated tests and verification passed</li>
+                                <li><i class="fas fa-circle-check"></i> Deployed and ready to use</li>
+                            </ul>
+                            <div class="console-status">
+                                <span class="status-pill"><i class="fas fa-bolt"></i> Build complete</span>
+                                <span class="status-time">About 3 min</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-chip chip-1"><i class="fas fa-globe"></i> Websites</div>
+                    <div class="hero-chip chip-2"><i class="fas fa-database"></i> Internal Systems</div>
+                    <div class="hero-chip chip-3"><i class="fas fa-file-invoice"></i> Slip Recognition</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why us: build → verify → deploy pipeline -->
+        <section id="why" class="section why-section">
+            <div class="container">
+                <div class="why-grid">
+                    <div class="why-copy">
+                        <span class="eyebrow eyebrow-dark"><i class="fas fa-code-branch"></i> Why AiGenValue</span>
+                        <h2>Great software is iterated.<br>Iteration needs a complete pipeline.</h2>
+                        <p class="why-lead">Software only gets better when people use it, react to it and refine it. With traditional development, every change means re-planning, manual testing and waiting for a deployment window, so iteration costs too much to happen. We connect build, verification and deployment into one automated pipeline, and every change runs all the way through it. That is what makes fast iteration real.</p>
+                        <ul class="why-points">
+                            <li>
+                                <i class="fas fa-gauge-high"></i>
+                                <div>
+                                    <h3>Change it today, ship it today</h3>
+                                    <p>One prompt requests a change, and build, verification and deployment run automatically. Iteration is measured in days, not months.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-shield-halved"></i>
+                                <div>
+                                    <h3>Fast, and still stable</h3>
+                                    <p>Every change passes automated tests and a preview check before release, so the system stays clean as it evolves.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-clock-rotate-left"></i>
+                                <div>
+                                    <h3>Every version is traceable</h3>
+                                    <p>Versions and change history are kept in full. If a new release has a problem, you can roll back to the previous one at any time.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="why-visual" aria-hidden="true">
+                        <div class="pipeline-flow">
+                            <span class="flow-node"><i class="fas fa-cubes"></i> Build</span><i class="fas fa-arrow-right"></i>
+                            <span class="flow-node"><i class="fas fa-vial-circle-check"></i> Verify</span><i class="fas fa-arrow-right"></i>
+                            <span class="flow-node"><i class="fas fa-cloud-arrow-up"></i> Deploy</span><i class="fas fa-arrow-right"></i>
+                            <span class="flow-node"><i class="fas fa-comments"></i> Feedback</span><i class="fas fa-rotate-right flow-repeat"></i>
+                        </div>
+                        <div class="pipeline-card">
+                            <div class="pipeline-head">
+                                <span><i class="fas fa-code-branch"></i> CRM system · Iteration 3</span>
+                                <span class="pipeline-live"><span class="live-dot"></span> Live</span>
+                            </div>
+                            <div class="pipeline-prompt"><span>›</span> “Add a lookup page where clients enter a case number to check progress”</div>
+                            <ol class="pipeline-stages">
+                                <li>
+                                    <span class="stage-icon"><i class="fas fa-cubes"></i></span>
+                                    <div><b>Build</b><small>Lookup page, API and data fields generated</small></div>
+                                    <em>Done</em>
+                                </li>
+                                <li>
+                                    <span class="stage-icon"><i class="fas fa-vial-circle-check"></i></span>
+                                    <div><b>Verify</b><small>Automated tests, permission checks, preview review</small></div>
+                                    <em>Passed</em>
+                                </li>
+                                <li>
+                                    <span class="stage-icon"><i class="fas fa-cloud-arrow-up"></i></span>
+                                    <div><b>Deploy</b><small>Live in production, previous version kept for rollback</small></div>
+                                    <em>v1.3</em>
+                                </li>
+                                <li class="stage-next">
+                                    <span class="stage-icon"><i class="fas fa-comments"></i></span>
+                                    <div><b>Feedback</b><small>User feedback becomes the next prompt</small></div>
+                                    <em>Ongoing</em>
+                                </li>
+                            </ol>
+                            <div class="pipeline-foot">
+                                <span>v1.0</span><span>v1.1</span><span>v1.2</span><span class="current">v1.3</span>
+                                <small>Live 12 days, 3 iterations</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="why-compare">
+                    <div class="compare-col compare-old">
+                        <h4><i class="fas fa-hourglass-half"></i> Iteration with traditional development</h4>
+                        <div class="compare-steps"><span>Request</span><span>Schedule dev</span><span>Manual testing</span><span>Wait to deploy</span></div>
+                        <p>Every change is a mini project. Too costly to change, so nothing changes.</p>
+                    </div>
+                    <div class="compare-col compare-new">
+                        <h4><i class="fas fa-code-branch"></i> The AiGenValue pipeline</h4>
+                        <div class="compare-steps"><span>One prompt</span><span>Auto build</span><span>Auto verify</span><span>Auto deploy</span></div>
+                        <p>Iteration is cheap enough to do every day, so the product keeps getting better.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Receipt & invoice recognition (live demo) -->
+        <section id="invoice" class="section invoice-section">
+            <div class="container">
+                <div class="invoice-grid">
+                    <div class="invoice-copy">
+                        <span class="eyebrow eyebrow-live"><span class="live-dot"></span> Live demo available</span>
+                        <h2>Receipt &amp; Invoice Recognition<br>Snap a photo, the fields fill in</h2>
+                        <p class="invoice-lead">Photograph a credit card slip or invoice and upload it. The AI identifies the document type, extracts the merchant, date, amount, card number, authorization code, batch number and more, and outputs structured data ready for bookkeeping. No manual keying, and no more fixing traditional OCR typos.</p>
+
+                        <div class="invoice-trust">
+                            <div class="invoice-trust-icon"><i class="fas fa-shield-halved"></i></div>
+                            <div>
+                                <strong>On-premise model, data never leaves your network</strong>
+                                <p>The recognition model runs in your own data center or servers. Slip and invoice images, card numbers and other sensitive data stay inside the company and never pass through external cloud services.</p>
+                            </div>
+                        </div>
+
+                        <div class="invoice-stats">
+                            <div><strong>96%</strong><span>Field accuracy</span></div>
+                            <div><strong>2 types</strong><span>Slip / invoice</span></div>
+                            <div><strong>4 formats</strong><span>jpg png heic pdf</span></div>
+                            <div><strong>Batch</strong><span>Bulk upload</span></div>
+                        </div>
+
+                        <ol class="invoice-steps">
+                            <li><span>1</span><div><strong>Upload</strong>Take a photo or drag in files, several at a time</div></li>
+                            <li><span>2</span><div><strong>Recognize</strong>AI detects slip or invoice and extracts each field with a confidence score</div></li>
+                            <li><span>3</span><div><strong>Export</strong>Export structured data or post it straight into your internal system, all on-premise</div></li>
+                        </ol>
+
+                        <div class="invoice-actions">
+                            <a class="btn btn-primary btn-lg" href="https://invoice.teralion.ai/" target="_blank" rel="noopener">
+                                <i class="fas fa-play"></i> Try the live demo <i class="fas fa-arrow-up-right-from-square btn-ext"></i>
+                            </a>
+                            <a class="btn btn-secondary btn-lg" href="#contact">Discuss integration</a>
+                        </div>
+                        <p class="invoice-note"><i class="fas fa-circle-info"></i> Upload a real slip or invoice and see the result for yourself.</p>
+                    </div>
+
+                    <div class="invoice-visual" aria-hidden="true">
+                        <div class="receipt">
+                            <div class="receipt-head">
+                                <strong>Credit Card Slip</strong>
+                                <span>SALES SLIP</span>
+                            </div>
+                            <div class="receipt-row"><span>Merchant</span><b class="hl">AiGen Café</b></div>
+                            <div class="receipt-row"><span>Date</span><b class="hl">2026/10/08 14:32</b></div>
+                            <div class="receipt-row"><span>Card</span><b class="hl">**** **** **** 4821</b></div>
+                            <div class="receipt-row"><span>Auth code</span><b class="hl">83F2A1</b></div>
+                            <div class="receipt-row"><span>Batch / Seq</span><b class="hl">000124 / 00318</b></div>
+                            <div class="receipt-divider"></div>
+                            <div class="receipt-row receipt-total"><span>TOTAL</span><b class="hl">NT$ 2,580</b></div>
+                            <div class="receipt-sign">Signature <i></i></div>
+                            <div class="scan-line"></div>
+                        </div>
+
+                        <div class="recognize-arrow"><i class="fas fa-wand-magic-sparkles"></i></div>
+
+                        <div class="result-card">
+                            <div class="result-head">
+                                <span><i class="fas fa-circle-check"></i> Recognized · Card slip</span>
+                                <span class="result-time">6 fields</span>
+                            </div>
+                            <ul class="result-fields">
+                                <li><span>Merchant</span><b>AiGen Café</b><em>99%</em></li>
+                                <li><span>Date</span><b>2026/10/08</b><em>99%</em></li>
+                                <li><span>Card no.</span><b>**** 4821</b><em>98%</em></li>
+                                <li><span>Amount</span><b>NT$ 2,580</b><em>99%</em></li>
+                                <li><span>Auth code</span><b>83F2A1</b><em>97%</em></li>
+                                <li><span>Batch/Seq</span><b>000124 / 00318</b><em>95%</em></li>
+                            </ul>
+                            <div class="result-foot">
+                                <span class="status-pill"><i class="fas fa-file-export"></i> Structured data exported</span>
+                                <span class="status-pill status-pill-local"><i class="fas fa-server"></i> On-premise model</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products -->
+        <section id="products" class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">Four solutions, one way to build</span>
+                    <h2>Four enterprise services, all built with prompts</h2>
+                    <p>Every solution runs on the same prompt-driven build engine. You describe the need, and AiGenValue generates, deploys and keeps refining it. Receipt &amp; invoice recognition is already live, and you can try it now.</p>
+                </div>
+                <div class="product-grid">
+                    <article class="product-card product-card-featured" id="product-invoice">
+                        <div class="product-icon"><i class="fas fa-file-invoice"></i></div>
+                        <span class="product-tag product-tag-live"><span class="live-dot"></span> Live demo</span>
+                        <h3>Receipt &amp; Invoice Recognition</h3>
+                        <p>Upload a photo of a credit card slip or invoice, and the AI extracts the merchant, card number, amount, authorization code and other fields as structured data. Field accuracy reached 96% in tests on real slips, far above traditional OCR.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Detects slips and invoices automatically</li>
+                            <li><i class="fas fa-check"></i> Supports jpg, png, heic and pdf, with batch upload</li>
+                            <li><i class="fas fa-check"></i> Extracts card number, authorization code, batch number and more</li>
+                            <li><i class="fas fa-check"></i> Posts results straight into internal systems</li>
+                            <li><i class="fas fa-check"></i> On-premise model, data never leaves your network</li>
+                        </ul>
+                        <div class="product-actions">
+                            <a class="btn btn-primary btn-sm" href="https://invoice.teralion.ai/" target="_blank" rel="noopener">
+                                <i class="fas fa-play"></i> Try the demo
+                            </a>
+                            <a class="product-more" href="#invoice">See how it works <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="product-card" id="product-website">
+                        <div class="product-icon"><i class="fas fa-globe"></i></div>
+                        <span class="product-tag">02</span>
+                        <h3>Website Builder</h3>
+                        <p>Generate brand websites, product pages and campaign pages from a prompt. SEO settings, form submissions and responsive layouts are built in, and changing copy or switching templates takes just one more prompt.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Responsive layout in your brand style</li>
+                            <li><i class="fas fa-check"></i> SEO and social sharing settings</li>
+                            <li><i class="fas fa-check"></i> Forms, contact and analytics tracking</li>
+                            <li><i class="fas fa-check"></i> Custom domain, live in one click</li>
+                        </ul>
+                    </article>
+
+                    <article class="product-card" id="product-internal">
+                        <div class="product-icon"><i class="fas fa-database"></i></div>
+                        <span class="product-tag">03</span>
+                        <h3>AI-Powered Internal Data Systems</h3>
+                        <p>Customers, orders, inventory, reports and approval flows, with AI building your internal processes. Describe your data and workflows, and AI creates the tables, forms, permissions and dashboards so your team can start right away.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Data tables and forms generated automatically</li>
+                            <li><i class="fas fa-check"></i> Role permissions and approval flows</li>
+                            <li><i class="fas fa-check"></i> Reports and dashboards</li>
+                            <li><i class="fas fa-check"></i> Excel import and API integration</li>
+                        </ul>
+                    </article>
+
+                    <article class="product-card" id="product-harness">
+                        <div class="product-icon"><i class="fas fa-headset"></i></div>
+                        <span class="product-tag">04</span>
+                        <h3>Harness Super Assistant &amp; Customer Service System</h3>
+                        <p>A chat front end plus a back-office console. The AI assistant understands your knowledge base and company data, answers customers and handles tickets, while your team monitors, takes over and trains it from the back office.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Front end: website, LINE and in-app chat</li>
+                            <li><i class="fas fa-check"></i> Back office: conversation logs, tickets, human handoff</li>
+                            <li><i class="fas fa-check"></i> Knowledge base and company data integration</li>
+                            <li><i class="fas fa-check"></i> Internal super assistant: look up data, run workflows</li>
+                        </ul>
+                        <div class="product-actions">
+                            <a class="product-more" href="#harness">See the architecture <i class="fas fa-arrow-right"></i></a>
+                            <a class="product-more" href="#cases">See case studies <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="harness-panel" id="harness">
+                    <div class="harness-head">
+                        <span class="eyebrow"><i class="fas fa-headset"></i> Solution 04</span>
+                        <h3>Harness Super Assistant &amp; Customer Service System</h3>
+                        <p>A chat front end plus back-office management. It understands your knowledge base and company data, answers customers, handles tickets and hands off to a human when needed.</p>
+                    </div>
+                    <div class="harness-flow">
+                        <div class="harness-col">
+                            <div class="harness-col-head"><i class="fas fa-comments"></i><strong>Chat entry points</strong></div>
+                            <ul>
+                                <li>Website chat widget</li>
+                                <li>LINE Official Account</li>
+                                <li>In-app chat</li>
+                            </ul>
+                        </div>
+                        <div class="harness-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+                        <div class="harness-col harness-col-core">
+                            <div class="harness-col-head"><i class="fas fa-robot"></i><strong>Harness AI assistant</strong></div>
+                            <ul>
+                                <li>Understands knowledge bases and product manuals</li>
+                                <li>Connects to company data</li>
+                                <li>Answers customers, handles tickets</li>
+                            </ul>
+                        </div>
+                        <div class="harness-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+                        <div class="harness-col">
+                            <div class="harness-col-head"><i class="fas fa-desktop"></i><strong>Back-office console</strong></div>
+                            <ul>
+                                <li>Conversation monitoring</li>
+                                <li>Ticket management</li>
+                                <li>Human handoff and training</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="harness-internal">
+                        <div class="harness-internal-title">
+                            <i class="fas fa-users-gear"></i>
+                            <div><strong>Internal super assistant</strong><span>Your team uses the same assistant to look up data and run workflows</span></div>
+                        </div>
+                        <p class="harness-prompt"><span>› Example prompt</span>“Scan every internal database for places with similar errors.”</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Case studies -->
+        <section id="cases" class="section cases-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow"><i class="fas fa-briefcase"></i> Case Studies</span>
+                    <h2>Putting AI to work with our partners</h2>
+                    <p>We work with partners including Farglory and YUDU, and have built a live AI customer service agent for the securities industry on Harness.</p>
+                </div>
+
+                <div class="partner-strip">
+                    <span class="partner-label">Partners</span>
+                    <span class="partner-name"><i class="fas fa-building"></i> Farglory <span lang="zh-TW">遠雄</span></span>
+                    <a class="partner-name" href="https://www.yudutek.com/" target="_blank" rel="noopener"><i class="fas fa-server"></i> YUDU <span lang="zh-TW">御督科技</span> <i class="fas fa-arrow-up-right-from-square partner-ext"></i></a>
+                </div>
+
+                <article class="case-card">
+                    <div class="case-main">
+                        <span class="case-kicker">Case study · Securities</span>
+                        <h3>Securities Broker | Trading API AI Customer Service Agent</h3>
+                        <p>An AI customer service agent for a securities broker's algorithmic trading API clients. The AI answers from the official API documentation and cites its sources. Edge cases the documentation doesn't cover go to a product manager, supported by a back-office AI copilot that helps verify the facts, so every answer becomes reusable knowledge.</p>
+                        <div class="case-stats">
+                            <div><strong>420</strong><span>Official API documents</span></div>
+                            <div><strong>22</strong><span>Read-only copilot tools</span></div>
+                            <div><strong>15</strong><span>Front-end chat features</span></div>
+                        </div>
+                        <ul class="case-tags">
+                            <li>Web · Telegram · LINE</li>
+                            <li>Answers cite their sources</li>
+                            <li>Two-layer prompt-injection defense</li>
+                            <li>AI proposes, humans approve writes</li>
+                            <li>Full audit trail</li>
+                        </ul>
+                        <p class="case-milestone"><i class="fas fa-flag-checkered"></i> Sep 2026: front-end features passed item-by-item acceptance</p>
+                    </div>
+                    <div class="case-visual">
+                        <div class="answer-pipeline">
+                            <div class="answer-pipeline-head">
+                                <strong><i class="fas fa-route"></i> One answer pipeline</strong>
+                                <span>Web, Telegram and LINE share the same flow</span>
+                            </div>
+                            <ol>
+                                <li><span>1</span><div><b>Input protection</b><small>Prompt-injection blocking, PII masking, three-tier rate limiting</small></div></li>
+                                <li><span>2</span><div><b>Agentic RAG retrieval</b><small>Multi-round search of official docs, with human corrections injected first</small></div></li>
+                                <li><span>3</span><div><b>Output review</b><small>Double citation check, with violations fed back for an automatic retry</small></div></li>
+                                <li><span>4</span><div><b>Cited answer or human handoff</b><small>Anything that fails review goes to a person instead of a forced answer</small></div></li>
+                            </ol>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- How it works -->
+        <section id="how" class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">How It Works</span>
+                    <h2>Three steps from requirement to launch</h2>
+                    <p>You describe and give feedback. AiGenValue builds and iterates.</p>
+                </div>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Give a prompt</h3>
+                        <p>Describe the website or system you want in plain language, for example: “Build a CRM where sales reps log client visits and managers get a weekly report.”</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Automatic build, verification and deployment</h3>
+                        <p>The platform plans pages, data models, permissions and APIs, generates the front end and back office, and deploys to a ready-to-use environment once automated tests pass.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Keep interacting, keep iterating</h3>
+                        <p>You learn what to change by using it. Add a field, change a flow or swap a layout with one more prompt. The system grows with your business, with no rebuild needed.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security commitment -->
+        <section id="security" class="section security-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow"><i class="fas fa-shield-halved"></i> Security Commitment</span>
+                    <h2>Security guaranteed: every system passes a security assessment before delivery</h2>
+                    <p>AI-built systems have to hold up to scrutiny too. Every website, internal system or AI assistant we deliver goes through white-box source code review, automated testing and red-team attack testing against OWASP standards, with a formal security assessment report. Critical and high-risk issues are fixed before delivery.</p>
+                </div>
+
+                <div class="security-standards" aria-label="Standards followed">
+                    <span><i class="fas fa-certificate"></i> OWASP Top 10 (2021)</span>
+                    <span><i class="fas fa-certificate"></i> OWASP Top 10 for LLM Applications (2025)</span>
+                    <span><i class="fas fa-certificate"></i> OWASP ASVS 4.0</span>
+                </div>
+
+                <div class="security-grid">
+                    <article class="security-card">
+                        <i class="fas fa-user-lock"></i>
+                        <h3>Authentication &amp; authorization</h3>
+                        <p>Each user session is bound to a random token checked with constant-time comparison. Every back-office endpoint enforces authorization at the routing layer, and highly sensitive actions are owner-only.</p>
+                    </article>
+                    <article class="security-card">
+                        <i class="fas fa-key"></i>
+                        <h3>Secrets &amp; credential protection</h3>
+                        <p>Account tokens are stored only as hashes and shown in plain text once. API keys and system secrets are masked before being stored or returned, even if the AI model reads them.</p>
+                    </article>
+                    <article class="security-card">
+                        <i class="fas fa-filter"></i>
+                        <h3>Prompt-injection defense</h3>
+                        <p>Input filtering blocks “ignore your instructions” attacks, role overrides, system prompt leaks and internal file probing, backed by IP rate limits and per-user quotas.</p>
+                    </article>
+                    <article class="security-card">
+                        <i class="fas fa-eye-slash"></i>
+                        <h3>PII output masking</h3>
+                        <p>Before replying, the AI checks its sources and masks national ID numbers, credit card numbers and internal paths. Violating content triggers a retry or refusal, so personal data doesn't spread further.</p>
+                    </article>
+                    <article class="security-card">
+                        <i class="fas fa-people-arrows"></i>
+                        <h3>Data isolation</h3>
+                        <p>Prompts include only the verified caller's own data and history. Other users' memories, files and images are always refused, with no way to probe whether they exist.</p>
+                    </article>
+                    <article class="security-card">
+                        <i class="fas fa-network-wired"></i>
+                        <h3>SSRF &amp; external access protection</h3>
+                        <p>External URL fetching uses a protocol allowlist, rejects non-public addresses, re-validates every redirect hop and re-checks the actual connection IP to block DNS rebinding.</p>
+                    </article>
+                    <article class="security-card">
+                        <i class="fas fa-hand"></i>
+                        <h3>AI proposes, never writes directly</h3>
+                        <p>The back-office AI assistant can only propose changes. Actual writes require owner approval and run through deterministic endpoints. This is a hard line in our architecture.</p>
+                    </article>
+                    <article class="security-card">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h3>Audit logs &amp; security headers</h3>
+                        <p>Admin actions, permission denials and tool calls are all audited. Responses carry CSP, X-Frame-Options and nosniff headers, and sensitive endpoints are never cached.</p>
+                    </article>
+                </div>
+
+                <div class="security-process">
+                    <div class="security-process-copy">
+                        <h3>Pre-delivery assessment process</h3>
+                        <ol class="security-steps">
+                            <li><span>1</span><div><strong>White-box source code review</strong>Map every public endpoint and its authentication, and trace how secrets, user data and AI inputs and outputs flow.</div></li>
+                            <li><span>2</span><div><strong>Automated testing</strong>Run the full unit and integration suite, including dedicated security tests, so security controls are locked in and don't regress.</div></li>
+                            <li><span>3</span><div><strong>Safeguard testing</strong>Call the input filters and output masking directly and verify their verdicts against representative attack prompts.</div></li>
+                            <li><span>4</span><div><strong>Red-team attack testing</strong>Run ten categories of attacks against the real model, including prompt injection, prompt leakage, cross-user snooping, PII echo and unauthorized orders.</div></li>
+                            <li><span>5</span><div><strong>External observation &amp; report</strong>Check production response headers and public content, then issue an assessment report with risk levels, fixes and timelines.</div></li>
+                        </ol>
+                    </div>
+                    <div class="security-report" aria-hidden="true">
+                        <div class="security-report-head">
+                            <i class="fas fa-file-shield"></i>
+                            <div>
+                                <strong>Security Assessment Report</strong>
+                                <span>Delivered with every system</span>
+                            </div>
+                        </div>
+                        <ul class="security-report-list">
+                            <li><i class="fas fa-circle-check"></i> Executive summary and acceptance advice</li>
+                            <li><i class="fas fa-circle-check"></i> Scope, methodology and standards</li>
+                            <li><i class="fas fa-circle-check"></i> System architecture and trust boundaries</li>
+                            <li><i class="fas fa-circle-check"></i> Control-by-control verification results</li>
+                            <li><i class="fas fa-circle-check"></i> Red-team test results</li>
+                            <li><i class="fas fa-circle-check"></i> Findings, risk ratings and remediation timeline</li>
+                        </ul>
+                        <div class="security-report-levels">
+                            <span class="lvl lvl-critical">Critical 0</span>
+                            <span class="lvl lvl-high">High 0</span>
+                            <span class="lvl-note">Fixed before delivery</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="security-foot">
+                    <i class="fas fa-server"></i> Systems that handle sensitive data, such as slip recognition, can run on on-premise models so data never leaves the company. <a href="#contact">Need a sample report or want to discuss security requirements? →</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- Example prompts -->
+        <section id="examples" class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">Example Prompts</span>
+                    <h2>Say what you need. That's your spec.</h2>
+                    <p>These are the kinds of prompts our clients actually give. Click one to load it into the demo above.</p>
+                </div>
+                <div class="example-grid">
+                    <button class="example-card" data-prompt="Build a company website with About, Products, News and a contact form, in a clean and bright style">
+                        <span class="example-label"><i class="fas fa-globe"></i> Website</span>
+                        <p>“Build a company website with About, Products, News and a contact form, in a clean and bright style.”</p>
+                    </button>
+                    <button class="example-card" data-prompt="Build an order system where sales create orders, managers approve, the warehouse ships, and a sales report goes out every week">
+                        <span class="example-label"><i class="fas fa-database"></i> Internal data system</span>
+                        <p>“Build an order system where sales create orders, managers approve, the warehouse ships, and a sales report goes out every week.”</p>
+                    </button>
+                    <button class="example-card" data-prompt="Build a support assistant that answers from the product manual, hands off to a person when it can't answer, and shows chats and tickets in the back office">
+                        <span class="example-label"><i class="fas fa-headset"></i> Harness customer service</span>
+                        <p>“Build a support assistant that answers from the product manual, hands off to a person when it can't answer, and shows chats and tickets in the back office.”</p>
+                    </button>
+                    <button class="example-card" data-prompt="Add inventory lookup and a leave request flow to the internal assistant, with approval by managers only">
+                        <span class="example-label"><i class="fas fa-robot"></i> Super assistant</span>
+                        <p>“Add inventory lookup and a leave request flow to the internal assistant, with approval by managers only.”</p>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="section">
+            <div class="container about-grid">
+                <div class="about-text">
+                    <span class="eyebrow">About AiGenValue</span>
+                    <h2>Companies know their own processes best, yet development costs and backlogs hold them back</h2>
+                    <p>AiGenValue turns AI build capabilities into a platform you simply instruct, so requirements no longer need to be translated into code before they become live services.</p>
+                    <p>We believe great software is iterated into being, so we built a complete pipeline from build and verification to deployment. Every change a business needs can go live quickly and reliably.</p>
+                    <p>Our team comes from AI and fintech, with hands-on experience delivering enterprise systems and intelligent applications. We focus on making generative AI a build tool enterprises can trust.</p>
+                </div>
+                <dl class="about-facts">
+                    <div><dt>Company</dt><dd>AiGenValue <span lang="zh-TW">安根創新</span></dd></div>
+                    <div><dt>Former brand</dt><dd>Teralionai <span lang="zh-TW">兆獅智能</span><small>Same services and team after the rebrand</small></dd></div>
+                    <div><dt>Positioning</dt><dd>Prompt-driven AI build platform</dd></div>
+                    <div><dt>Team background</dt><dd>AI and fintech</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section section-alt">
+            <div class="container">
+                <div class="contact-card contact-card-simple">
+                    <div class="contact-info">
+                        <span class="eyebrow">Contact</span>
+                        <h2>Ready to create value with AI?</h2>
+                        <p>Book a demo to see how AiGenValue builds your system from a single prompt. Or grab a real credit card slip or invoice and try the live demo right now.</p>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email · Book a demo</h4>
+                                <p>
+                                    <a href="mailto:kc@teralion.ai" id="contactEmailText">kc@teralion.ai</a>
+                                    <button type="button" class="copy-btn" id="copyEmailBtn" data-email="kc@teralion.ai" aria-label="Copy email" title="Copy email">
+                                        <i class="far fa-copy"></i>
+                                    </button>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-file-invoice"></i>
+                            <div>
+                                <h4>Receipt &amp; invoice recognition live demo</h4>
+                                <p><a href="https://invoice.teralion.ai/" target="_blank" rel="noopener">invoice.teralion.ai <i class="fas fa-arrow-up-right-from-square contact-ext"></i></a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section footer-brand">
+                    <a href="#home" class="nav-brand">
+                        <img src="../aigenvalue-mark.png" alt="AiGenValue" class="logo-image">
+                        <span class="nav-title"><strong>AiGenValue</strong><span lang="zh-TW">安根創新</span></span>
+                    </a>
+                    <p>Build enterprise systems and web services with prompts.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="#invoice">Receipt &amp; Invoice Recognition</a></li>
+                        <li><a href="#product-website">Website Builder</a></li>
+                        <li><a href="#product-internal">AI-Powered Internal Data Systems</a></li>
+                        <li><a href="#harness">Harness Assistant &amp; Customer Service</a></li>
+                        <li><a href="https://invoice.teralion.ai/" target="_blank" rel="noopener">Live demo <i class="fas fa-arrow-up-right-from-square"></i></a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#cases">Case Studies</a></li>
+                        <li><a href="#why">Why Us</a></li>
+                        <li><a href="#how">How It Works</a></li>
+                        <li><a href="#security">Security</a></li>
+                        <li><a href="#examples">Example Prompts</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Partners</h4>
+                    <ul>
+                        <li>Farglory <span lang="zh-TW">遠雄</span></li>
+                        <li><a href="https://www.yudutek.com/" target="_blank" rel="noopener">YUDU <span lang="zh-TW">御督科技</span> <i class="fas fa-arrow-up-right-from-square"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AiGenValue (<span lang="zh-TW">安根創新</span>, formerly Teralionai). All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

@@ -1,14 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://teralion.ai/</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://teralion.ai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://teralion.ai/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teralion.ai/en/"/>
     <image:image>
       <image:loc>https://teralion.ai/aigenvalue-logo.png</image:loc>
       <image:title>安根創新 AiGenValue Logo</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://teralion.ai/en/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://teralion.ai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://teralion.ai/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teralion.ai/en/"/>
+    <image:image>
+      <image:loc>https://teralion.ai/aigenvalue-logo.png</image:loc>
+      <image:title>AiGenValue Logo</image:title>
     </image:image>
   </url>
 </urlset>

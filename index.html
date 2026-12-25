@@ -4,13 +4,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        /* 語言自動導向：台灣訪客預設中文，其他地區預設英文；手動切換過的語言優先（與 en/index.html 同步維護） */
+        (function () {
+            var PAGE = 'zh', OTHER = '/en/', html = document.documentElement;
+            if (/bot|crawl|spider|slurp|facebookexternalhit|embedly|lighthouse|inspectiontool|headless/i.test(navigator.userAgent)) return;
+            try { if (document.referrer && new URL(document.referrer).host === location.host) return; } catch (e) {}
+            function read(store, key) { try { return window[store].getItem(key); } catch (e) { return null; } }
+            function apply(lang) {
+                if (lang !== PAGE) { location.replace(OTHER + location.search + location.hash); return; }
+                html.classList.remove('lang-pending');
+            }
+            function guess() {
+                var tz = '';
+                try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+                var langs = navigator.languages || [navigator.language || ''];
+                for (var i = 0; i < langs.length; i++) { if (/^zh-(tw|hant-tw)$/i.test(langs[i])) return 'zh'; }
+                return tz === 'Asia/Taipei' ? 'zh' : 'en';
+            }
+            var known = read('localStorage', 'aigv-lang') || read('sessionStorage', 'aigv-lang-auto');
+            if (known === 'zh' || known === 'en') { apply(known); return; }
+            if (!window.fetch) { apply(guess()); return; }
+            html.classList.add('lang-pending');
+            var settled = false;
+            function settle(country) {
+                if (settled) return;
+                settled = true;
+                var lang = country ? (country === 'TW' ? 'zh' : 'en') : guess();
+                if (country) { try { sessionStorage.setItem('aigv-lang-auto', lang); } catch (e) {} }
+                apply(lang);
+            }
+            setTimeout(function () { settle(null); }, 1200);
+            /* Cloudflare 提供的訪客國家（loc=TW），本機或取得失敗時改用時區與瀏覽器語言判斷 */
+            fetch('/cdn-cgi/trace', { cache: 'no-store' })
+                .then(function (r) { return r.ok ? r.text() : ''; })
+                .then(function (t) { var m = /(?:^|\n)loc=([A-Z]{2})/.exec(t); settle(m ? m[1] : null); })
+                .catch(function () { settle(null); });
+        })();
+    </script>
+    <style>html.lang-pending body { visibility: hidden; }</style>
     <title>安根創新 AiGenValue | 用指令建置企業系統與網頁服務</title>
-    <meta name="description" content="安根創新 AiGenValue 提供以指令驅動的 AI 建置平台。用一句話描述需求，即可建置官網、公司內部資料系統、Harness 超級助理與客服系統前後台，並提供信用卡簽單與發票 AI 辨識方案。從建置、驗證到部署的自動化 Pipeline，讓軟體能真正快速迭代；每套系統交付前皆依 OWASP 標準通過資訊安全檢測。">
-    <meta name="keywords" content="AI 建置平台,指令建置,官網建置,企業內部系統,資料系統,AI 客服系統,AI 助理,Harness,簽單辨識,發票辨識,OCR,低程式碼,安根創新,AiGenValue">
+    <meta name="description" content="安根創新 AiGenValue 提供以指令驅動的 AI 建置平台。用一句話描述需求，即可建置官網、公司內部資料系統、Harness 超級助理與客服系統前後台，並提供信用卡簽單與發票 AI 辨識方案，已為證券業者建置 AI 智能客服。從建置、驗證到部署的自動化 Pipeline，讓軟體能真正快速迭代；每套系統交付前皆依 OWASP 標準通過資訊安全檢測。">
+    <meta name="keywords" content="AI 建置平台,AI 智能客服,金融業 AI 客服,指令建置,官網建置,企業內部系統,資料系統,AI 客服系統,AI 助理,Harness,簽單辨識,發票辨識,OCR,低程式碼,安根創新,AiGenValue">
     <meta name="author" content="安根創新 AiGenValue">
     <meta name="robots" content="index, follow">
     <meta name="language" content="zh-TW">
     <link rel="canonical" href="https://teralion.ai/">
+    <link rel="alternate" hreflang="zh-TW" href="https://teralion.ai/">
+    <link rel="alternate" hreflang="en" href="https://teralion.ai/en/">
+    <link rel="alternate" hreflang="x-default" href="https://teralion.ai/en/">
 
     <meta name="application-name" content="安根創新 AiGenValue">
     <meta name="apple-mobile-web-app-title" content="安根創新 AiGenValue">
@@ -32,6 +74,7 @@
     <meta property="og:image" content="https://teralion.ai/aigenvalue-logo.png">
     <meta property="og:site_name" content="安根創新 AiGenValue">
     <meta property="og:locale" content="zh_TW">
+    <meta property="og:locale:alternate" content="en_US">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
@@ -150,22 +193,23 @@
                             <li>
                                 <a href="#product-internal">
                                     <i class="fas fa-database"></i>
-                                    <span>公司內部資料系統<small>客戶、訂單、庫存、報表與審核</small></span>
+                                    <span>公司內部資料系統 AI 化<small>客戶、訂單、庫存、報表與審核</small></span>
                                 </a>
                             </li>
                             <li>
-                                <a href="#product-harness">
+                                <a href="#harness">
                                     <i class="fas fa-headset"></i>
                                     <span>Harness 超級助理與客服系統<small>前台對話介面與後台管理</small></span>
                                 </a>
                             </li>
                         </ul>
                     </li>
+                    <li><a href="#cases">合作案例</a></li>
                     <li><a href="#why">為什麼選我們</a></li>
                     <li><a href="#how">運作方式</a></li>
                     <li><a href="#security">資安承諾</a></li>
-                    <li><a href="#examples">指令範例</a></li>
                     <li><a href="#about">關於我們</a></li>
+                    <li class="nav-lang"><a href="/en/" class="lang-switch" data-lang="en" hreflang="en" lang="en" aria-label="Switch to English"><i class="fas fa-globe"></i> EN</a></li>
                     <li class="nav-cta"><a href="#contact" class="btn btn-primary btn-sm">預約展示</a></li>
                 </ul>
             </nav>
@@ -456,13 +500,13 @@
                     <article class="product-card" id="product-internal">
                         <div class="product-icon"><i class="fas fa-database"></i></div>
                         <span class="product-tag">03</span>
-                        <h3>公司內部資料系統</h3>
-                        <p>客戶管理、訂單、庫存、報表、審核流程。描述你的資料與流程，AI 建立資料表、表單、權限與儀表板，讓團隊直接開始使用。</p>
+                        <h3>公司內部資料系統 AI 化</h3>
+                        <p>客戶、訂單、庫存、報表與審核流程，AI 協助完成企業內部流程建置。描述你的資料與流程，AI 建立資料表、表單、權限與儀表板，團隊直接開始使用。</p>
                         <ul class="feature-list">
-                            <li><i class="fas fa-check"></i> 資料模型與表單自動生成</li>
+                            <li><i class="fas fa-check"></i> 資料表與表單自動生成</li>
                             <li><i class="fas fa-check"></i> 角色權限與審核流程</li>
                             <li><i class="fas fa-check"></i> 報表與儀表板</li>
-                            <li><i class="fas fa-check"></i> Excel 匯入與 API 串接</li>
+                            <li><i class="fas fa-check"></i> Excel 匯入、API 串接</li>
                         </ul>
                     </article>
 
@@ -477,13 +521,112 @@
                             <li><i class="fas fa-check"></i> 知識庫與企業資料串接</li>
                             <li><i class="fas fa-check"></i> 內部超級助理：查資料、跑流程</li>
                         </ul>
+                        <div class="product-actions">
+                            <a class="product-more" href="#harness">看前後台架構 <i class="fas fa-arrow-right"></i></a>
+                            <a class="product-more" href="#cases">看合作案例 <i class="fas fa-arrow-right"></i></a>
+                        </div>
                     </article>
+                </div>
+
+                <div class="harness-panel" id="harness">
+                    <div class="harness-head">
+                        <span class="eyebrow"><i class="fas fa-headset"></i> 方案 04</span>
+                        <h3>Harness 超級助理與客服系統</h3>
+                        <p>前台對話介面加後台管理，讀懂知識庫與企業資料，回答客戶、處理工單、真人接手。</p>
+                    </div>
+                    <div class="harness-flow">
+                        <div class="harness-col">
+                            <div class="harness-col-head"><i class="fas fa-comments"></i><strong>前台對話入口</strong></div>
+                            <ul>
+                                <li>網站對話視窗</li>
+                                <li>LINE 官方帳號</li>
+                                <li>App 內嵌對話</li>
+                            </ul>
+                        </div>
+                        <div class="harness-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+                        <div class="harness-col harness-col-core">
+                            <div class="harness-col-head"><i class="fas fa-robot"></i><strong>Harness AI 助理</strong></div>
+                            <ul>
+                                <li>讀懂知識庫與產品手冊</li>
+                                <li>串接企業資料</li>
+                                <li>回答客戶、處理工單</li>
+                            </ul>
+                        </div>
+                        <div class="harness-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+                        <div class="harness-col">
+                            <div class="harness-col-head"><i class="fas fa-desktop"></i><strong>後台管理系統</strong></div>
+                            <ul>
+                                <li>對話紀錄監看</li>
+                                <li>工單管理</li>
+                                <li>真人接手與訓練</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="harness-internal">
+                        <div class="harness-internal-title">
+                            <i class="fas fa-users-gear"></i>
+                            <div><strong>內部超級助理</strong><span>團隊用同一套助理查資料、跑流程</span></div>
+                        </div>
+                        <p class="harness-prompt"><span>› 指令範例</span>「清查所有內部資料庫有類似錯誤的地方。」</p>
+                    </div>
                 </div>
             </div>
         </section>
 
+        <!-- 合作案例 -->
+        <section id="cases" class="section cases-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow"><i class="fas fa-briefcase"></i> 合作案例</span>
+                    <h2>與企業夥伴一起，把 AI 落地</h2>
+                    <p>我們與遠雄、御督科技等夥伴合作，並以 Harness 為核心，為證券業打造已上線的 AI 智能客服。</p>
+                </div>
+
+                <div class="partner-strip">
+                    <span class="partner-label">合作夥伴</span>
+                    <span class="partner-name"><i class="fas fa-building"></i> 遠雄</span>
+                    <a class="partner-name" href="https://www.yudutek.com/" target="_blank" rel="noopener"><i class="fas fa-server"></i> 御督科技 <i class="fas fa-arrow-up-right-from-square partner-ext"></i></a>
+                </div>
+
+                <article class="case-card">
+                    <div class="case-main">
+                        <span class="case-kicker">合作案例 · 證券業</span>
+                        <h3>證券商｜程式交易 API 智能客服 Agent</h3>
+                        <p>為證券商的程式交易 API 客戶打造的智能客服。AI 以官方 API 文件為依據作答並附引用；文件寫不到的疑難雜症交給 PM，由後台 AI 副手協助查證，讓每一次回答都沉澱為知識。</p>
+                        <div class="case-stats">
+                            <div><strong>420<small>篇</small></strong><span>官方 API 文件</span></div>
+                            <div><strong>22<small>支</small></strong><span>後台副手唯讀工具</span></div>
+                            <div><strong>15<small>項</small></strong><span>前台聊天功能</span></div>
+                        </div>
+                        <ul class="case-tags">
+                            <li>網頁 · Telegram · LINE 多管道</li>
+                            <li>答案附引用出處</li>
+                            <li>提示注入雙層防護</li>
+                            <li>AI 只提案、人確認才寫入</li>
+                            <li>全程稽核留痕</li>
+                        </ul>
+                        <p class="case-milestone"><i class="fas fa-flag-checkered"></i> 2026.09 前台功能完成逐項驗收</p>
+                    </div>
+                    <div class="case-visual">
+                        <div class="answer-pipeline">
+                            <div class="answer-pipeline-head">
+                                <strong><i class="fas fa-route"></i> 一條答案 pipeline</strong>
+                                <span>網頁、Telegram、LINE 共用同一套流程</span>
+                            </div>
+                            <ol>
+                                <li><span>1</span><div><b>輸入防護</b><small>提示注入攔截、個資遮罩、三層流量控管</small></div></li>
+                                <li><span>2</span><div><b>Agentic RAG 自主檢索</b><small>多輪檢索官方文件，人工修正層優先注入</small></div></li>
+                                <li><span>3</span><div><b>輸出把關</b><small>引用雙重驗證，違規原因附回自動重答</small></div></li>
+                                <li><span>4</span><div><b>附引用回覆／轉人工</b><small>未通過把關就自動轉人工，不硬答</small></div></li>
+                            </ol>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
         <!-- 運作方式 -->
-        <section id="how" class="section">
+        <section id="how" class="section section-alt">
             <div class="container">
                 <div class="section-header">
                     <span class="eyebrow">運作方式</span>
@@ -511,7 +654,7 @@
         </section>
 
         <!-- 資安承諾 -->
-        <section id="security" class="section section-alt security-section">
+        <section id="security" class="section security-section">
             <div class="container">
                 <div class="section-header">
                     <span class="eyebrow"><i class="fas fa-shield-halved"></i> 資安承諾</span>
@@ -610,7 +753,7 @@
         </section>
 
         <!-- 指令範例 -->
-        <section id="examples" class="section">
+        <section id="examples" class="section section-alt">
             <div class="container">
                 <div class="section-header">
                     <span class="eyebrow">指令範例</span>
@@ -639,50 +782,49 @@
         </section>
 
         <!-- 關於我們 -->
-        <section id="about" class="section section-alt">
+        <section id="about" class="section">
             <div class="container about-grid">
                 <div class="about-text">
                     <span class="eyebrow">關於安根創新</span>
-                    <h2>讓每家企業都能用自己的話，建置自己的系統</h2>
-                    <p>安根創新 AiGenValue 相信，企業最懂自己的流程，卻常被開發成本與排程卡住。我們把 AI 建置能力做成可以直接下指令的平台，讓需求不再需要翻譯成程式，就能成為可上線的服務。</p>
+                    <h2>企業最懂自己的流程，<br>卻常被開發成本與排程卡住</h2>
+                    <p>安根創新 AiGenValue 把 AI 建置能力做成可以直接下指令的平台，讓需求不再需要翻譯成程式，就能成為可上線的服務。</p>
                     <p>我們相信好軟體是迭代出來的，因此打造了從建置、驗證到部署的完整 Pipeline，讓企業每一次的需求調整，都能又快又穩地上線。</p>
                     <p>團隊來自 AI 與金融科技領域，擁有實際落地企業系統與智能應用的經驗，專注於把生成式 AI 變成企業可信賴的建置工具。</p>
-                    <p class="about-rename">安根創新 AiGenValue 原名兆獅智能 Teralionai，品牌更名後服務與團隊不變。</p>
                 </div>
-                <div class="stats">
-                    <div class="stat">
-                        <h3 data-count="10" data-suffix="+">10+</h3>
-                        <p>企業導入案例</p>
-                    </div>
-                    <div class="stat">
-                        <h3 data-count="3" data-suffix=" 分鐘">3 分鐘</h3>
-                        <p>平均首次建置時間</p>
-                    </div>
-                    <div class="stat">
-                        <h3 data-count="80" data-suffix="%">80%</h3>
-                        <p>開發成本節省</p>
-                    </div>
-                </div>
+                <dl class="about-facts">
+                    <div><dt>公司名稱</dt><dd>安根創新 AiGenValue</dd></div>
+                    <div><dt>原品牌</dt><dd>兆獅智能 Teralionai<small>品牌更名後，服務與團隊不變</small></dd></div>
+                    <div><dt>核心定位</dt><dd>指令驅動的 AI 建置平台</dd></div>
+                    <div><dt>團隊背景</dt><dd>AI 與金融科技領域</dd></div>
+                </dl>
             </div>
         </section>
 
         <!-- 聯絡我們 -->
-        <section id="contact" class="section">
+        <section id="contact" class="section section-alt">
             <div class="container">
                 <div class="contact-card contact-card-simple">
                     <div class="contact-info">
                         <span class="eyebrow">聯絡我們</span>
-                        <h2>準備好用指令建置了嗎？</h2>
+                        <h2>準備好透過 AI 提升價值了嗎？</h2>
+                        <p>預約展示，了解 AiGenValue 如何用一句指令建置你的系統；也可以拿一張實際的簽單或發票，直接試用線上 Demo。</p>
                         <div class="contact-item">
                             <i class="fas fa-envelope"></i>
                             <div>
-                                <h4>電子郵件</h4>
+                                <h4>電子郵件 · 預約展示</h4>
                                 <p>
                                     <a href="mailto:kc@teralion.ai" id="contactEmailText">kc@teralion.ai</a>
                                     <button type="button" class="copy-btn" id="copyEmailBtn" data-email="kc@teralion.ai" aria-label="複製 Email" title="複製 Email">
                                         <i class="far fa-copy"></i>
                                     </button>
                                 </p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-file-invoice"></i>
+                            <div>
+                                <h4>簽單與發票辨識線上 Demo</h4>
+                                <p><a href="https://invoice.teralion.ai/" target="_blank" rel="noopener">invoice.teralion.ai <i class="fas fa-arrow-up-right-from-square contact-ext"></i></a></p>
                             </div>
                         </div>
                     </div>
@@ -707,8 +849,8 @@
                     <ul>
                         <li><a href="#invoice">簽單與發票辨識</a></li>
                         <li><a href="#product-website">官網建置</a></li>
-                        <li><a href="#product-internal">公司內部資料系統</a></li>
-                        <li><a href="#product-harness">Harness 超級助理與客服系統</a></li>
+                        <li><a href="#product-internal">公司內部資料系統 AI 化</a></li>
+                        <li><a href="#harness">Harness 超級助理與客服系統</a></li>
                         <li><a href="https://invoice.teralion.ai/" target="_blank" rel="noopener">線上試用 Demo <i class="fas fa-arrow-up-right-from-square"></i></a></li>
                     </ul>
                 </div>
@@ -716,15 +858,18 @@
                     <h4>公司</h4>
                     <ul>
                         <li><a href="#about">關於我們</a></li>
+                        <li><a href="#cases">合作案例</a></li>
                         <li><a href="#why">為什麼選我們</a></li>
                         <li><a href="#how">運作方式</a></li>
                         <li><a href="#security">資安承諾</a></li>
+                        <li><a href="#examples">指令範例</a></li>
                         <li><a href="#contact">聯絡我們</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
                     <h4>合作廠商</h4>
                     <ul>
+                        <li>遠雄</li>
                         <li><a href="https://www.yudutek.com/" target="_blank" rel="noopener">御督科技 <i class="fas fa-arrow-up-right-from-square"></i></a></li>
                     </ul>
                 </div>

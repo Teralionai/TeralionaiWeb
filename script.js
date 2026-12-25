@@ -1,18 +1,51 @@
 // ==========================================================
-// 安根創新 AiGenValue — 網站互動
+// 安根創新 AiGenValue — 網站互動（中文 index.html 與英文 en/index.html 共用）
 // ==========================================================
+
+const LANG = (document.documentElement.lang || '').toLowerCase().startsWith('en') ? 'en' : 'zh';
+
+const STRINGS = {
+    zh: {
+        copied: email => '已複製 ' + email,
+        copyFailed: '無法自動複製，請手動選取 Email',
+        prompts: [
+            '建一個公司官網，有產品介紹、最新消息和聯絡表單',
+            '建立客戶管理系統，業務登錄拜訪紀錄，主管看週報',
+            '建置客服助理，讀取產品手冊回答問題，後台可看對話與工單'
+        ]
+    },
+    en: {
+        copied: email => 'Copied ' + email,
+        copyFailed: "Couldn't copy automatically. Please select the email manually.",
+        prompts: [
+            'Build a company website with product pages, news and a contact form',
+            'Build a CRM where sales log visits and managers get a weekly report',
+            'Build a support assistant that answers from the product manual, with chats and tickets in the back office'
+        ]
+    }
+}[LANG];
 
 document.addEventListener('DOMContentLoaded', function () {
     initNavbar();
+    initLanguageSwitch();
     initForms();
     initReveal();
-    initCounters();
     initHeroConsole();
 });
 
+// ---------- 語言切換 ----------
+// 記住訪客手動選擇的語言，head 內的自動導向會優先採用
+function initLanguageSwitch() {
+    document.querySelectorAll('.lang-switch[data-lang]').forEach(link => {
+        link.addEventListener('click', () => {
+            try { localStorage.setItem('aigv-lang', link.dataset.lang); } catch (e) { /* 無法儲存時仍可正常切換 */ }
+        });
+    });
+}
+
 // ---------- 導航欄 ----------
 function isMobileNav() {
-    return window.matchMedia('(max-width: 768px)').matches;
+    return window.matchMedia('(max-width: 1080px)').matches; // 與 styles.css 導覽列斷點同步
 }
 
 function initNavbar() {
@@ -107,12 +140,12 @@ function initForms() {
             const email = this.dataset.email;
             const btn = this;
             const done = () => {
-                showNotification('已複製 ' + email, 'success');
+                showNotification(STRINGS.copied(email), 'success');
                 btn.classList.add('copied');
                 btn.innerHTML = '<i class="fas fa-check"></i>';
                 setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = '<i class="far fa-copy"></i>'; }, 1600);
             };
-            const fail = () => showNotification('無法自動複製，請手動選取 Email', 'error');
+            const fail = () => showNotification(STRINGS.copyFailed, 'error');
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(email).then(done).catch(fail);
             } else {
@@ -129,7 +162,7 @@ function initForms() {
 
 // ---------- 進場動畫 ----------
 function initReveal() {
-    const targets = document.querySelectorAll('.product-card, .step, .example-card, .stat, .invoice-copy, .invoice-visual, .security-card, .security-process, .why-copy, .why-visual, .compare-col');
+    const targets = document.querySelectorAll('.product-card, .step, .example-card, .stat, .invoice-copy, .invoice-visual, .security-card, .security-process, .why-copy, .why-visual, .compare-col, .harness-panel, .case-card');
     if (!targets.length || !('IntersectionObserver' in window)) return;
 
     const observer = new IntersectionObserver((entries) => {
@@ -150,47 +183,13 @@ function initReveal() {
     });
 }
 
-// ---------- 數字動畫 ----------
-function initCounters() {
-    const stats = document.querySelectorAll('.stat h3[data-count]');
-    if (!stats.length || !('IntersectionObserver' in window)) return;
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            const el = entry.target;
-            const end = parseInt(el.dataset.count, 10);
-            const suffix = el.dataset.suffix || '';
-            animateNumber(el, 0, end, 1500, suffix);
-            observer.unobserve(el);
-        });
-    }, { threshold: 0.5 });
-
-    stats.forEach(stat => observer.observe(stat));
-}
-
-function animateNumber(element, start, end, duration, suffix) {
-    const startTime = performance.now();
-    function update(now) {
-        const progress = Math.min((now - startTime) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 4);
-        element.textContent = Math.floor(start + (end - start) * eased) + suffix;
-        if (progress < 1) requestAnimationFrame(update);
-    }
-    requestAnimationFrame(update);
-}
-
 // ---------- Hero 指令示範 ----------
 function initHeroConsole() {
     const promptEl = document.getElementById('promptText');
     const logItems = document.querySelectorAll('#consoleLog li');
     if (!promptEl) return;
 
-    const prompts = [
-        '建一個公司官網，有產品介紹、最新消息和聯絡表單',
-        '建立客戶管理系統，業務登錄拜訪紀錄，主管看週報',
-        '建置客服助理，讀取產品手冊回答問題，後台可看對話與工單'
-    ];
+    const prompts = STRINGS.prompts;
 
     let index = 0;
     let timer = null;
